@@ -1,0 +1,22 @@
+﻿Öznitelik,Tür
+Suburb,Nominal
+Address,Nominal (metin)
+Rooms,Oran (sayım)
+Type,Nominal
+Price,Oran
+Method,Nominal
+SellerG,Nominal
+Date,Aralık (tarih)
+Distance,Oran
+Postcode,Nominal (kod)
+Bedroom2,Oran (sayım)
+Bathroom,Oran (sayım)
+Car,Oran (sayım)
+Landsize,Oran
+BuildingArea,Oran
+YearBuilt,Aralık
+CouncilArea,Nominal
+Lattitude,Aralık
+Longtitude,Aralık
+Regionname,Nominal
+Propertycount,Oran (sayım)

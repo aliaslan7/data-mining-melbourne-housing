@@ -1,0 +1,66 @@
+{
+ "Eksik değer (sütun bazında)": {
+  "Car": 62,
+  "BuildingArea": 6450,
+  "YearBuilt": 5375,
+  "CouncilArea": 1369
+ },
+ "Toplam eksik hücre": 13256,
+ "Tekrarlanan kayıt": 0,
+ "IQR aykırı değer sayısı": {
+  "Rooms": 682,
+  "Distance": 411,
+  "Bedroom2": 655,
+  "Bathroom": 143,
+  "Car": 644,
+  "Landsize": 368,
+  "BuildingArea": 353,
+  "YearBuilt": 6,
+  "Propertycount": 359
+ },
+ "Z-Score (|z|>3) aykırı sayısı": {
+  "Rooms": 86,
+  "Distance": 246,
+  "Bedroom2": 99,
+  "Bathroom": 143,
+  "Car": 138,
+  "Landsize": 24,
+  "BuildingArea": 4,
+  "YearBuilt": 6,
+  "Propertycount": 359
+ },
+ "Geçersiz BuildingArea (<=0)": 17,
+ "Geçersiz YearBuilt (<1800 veya satıştan sonra)": 1,
+ "Landsize = 0": 1939,
+ "Rooms != Bedroom2 (tutarsız)": 676,
+ "Yüksek kardinalite": {
+  "Suburb": 314,
+  "SellerG": 268,
+  "Address": 13378,
+  "CouncilArea": 33
+ },
+ "Çarpıklığı |1|'den büyük sütunlar": {
+  "Price": 2.24,
+  "Distance": 1.68,
+  "Bathroom": 1.38,
+  "Car": 1.37,
+  "Landsize": 95.24,
+  "BuildingArea": 77.69,
+  "YearBuilt": -1.54,
+  "Propertycount": 1.07
+ },
+ "Güçlü korelasyonlu (fazlalık) çiftler (|r|>0.8)": [
+  [
+   "Rooms",
+   "Bedroom2",
+   0.94
+  ]
+ ],
+ "Ölçek farkı (max değer)": {
+  "Price": 9000000.0,
+  "Landsize": 433014.0,
+  "BuildingArea": 44515.0,
+  "Distance": 48.1,
+  "Rooms": 10.0
+ }
+}

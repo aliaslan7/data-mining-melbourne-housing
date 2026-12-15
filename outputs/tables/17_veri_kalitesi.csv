@@ -1,0 +1,9 @@
+﻿Veri seti özelliği,Ön işleme öncesi,Ön işleme sonrası,Hangi yöntem?
+Kayıt sayısı (eğitim+test),13580.0,13580.0,Tekrarlanan kayıtların (eğitimde) silinmesi
+Özellik sayısı,20.0,23.0,Kodlama (one-hot) + özellik üretme + fazlalık/ilgisiz özellik çıkarma
+Eksik hücre sayısı,13256.0,0.0,Medyan ile doldurma; CouncilArea için 'Unknown'; geçersiz değerler önce NaN yapıldı
+Tekrarlanan kayıt sayısı,0.0,0.0,drop_duplicates (eğitim)
+Aykırı değer sayısı (ham IQR sınırlarına göre),3621.0,3620.0,3xIQR kırpma (eğitimden öğrenilen sınırlar)
+Uç aykırı değer sayısı (3xIQR; işlenen 6 sütun),445.0,322.0,3xIQR kırpma: uç değerler sınıra çekildi (sınırlar eğitimden)
+Geçersiz değer (BuildingArea<=0 / YearBuilt<1800),18.0,0.0,"Kural tabanlı: NaN yap, sonra doldur"
+"Veri boyutu (MB, bellekte)",7.67,2.87,"Metin sütunları sayısallaştı, seçilmeyen sütunlar atıldı"

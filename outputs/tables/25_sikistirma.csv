@@ -1,0 +1,5 @@
+﻿Yöntem,Boyut (bayt),Oran,Bilgi kaybı
+"Ham (sayısal sütunlar, CSV)",1022134,1.0,yok
+Kayıpsız sıkıştırma (gzip),232286,0.2272559175215774,yok
+Kayıplı: float32 + enlem/boylam 3 hane,996674,0.9750913285342235,enlem/boylamda en çok 0.0005 derece (~100 m)
+Kayıplı + gzip,202510,0.19812470771934013,aynı

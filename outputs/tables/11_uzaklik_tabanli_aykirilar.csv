@@ -1,0 +1,6 @@
+﻿Suburb,Type,Rooms,Landsize,BuildingArea,YearBuilt,Price,knn3_uzaklik
+Taylors Hill,h,3,431.0,431.0,2008.0,558000.0,5.608824103473919
+Langwarrin,h,3,361.0,,,565500.0,5.275788029863841
+Kurunjang,h,3,654.0,,,330000.0,4.360326600853987
+Armadale,u,2,1501.0,,,820000.0,3.7430406884977843
+Reservoir,u,1,0.0,60.0,1980.0,270000.0,3.6336733852180587

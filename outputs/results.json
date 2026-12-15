@@ -1,0 +1,1086 @@
+{
+ "meta": {
+  "n_rows": 13580,
+  "n_cols": 21,
+  "n_train": 10864,
+  "n_test": 2716,
+  "seed": 42,
+  "gb_params": {
+   "n_estimators": 100,
+   "learning_rate": 0.1,
+   "max_depth": 3,
+   "random_state": 42
+  },
+  "final_cfg": {
+   "dups": true,
+   "sample": null,
+   "outlier": "clip",
+   "missing": "median",
+   "indicators": true,
+   "fe": true,
+   "encode": "onehot_freq",
+   "bins": null,
+   "scale": "zscore",
+   "select": "mi",
+   "pca": false
+  },
+  "prep_log": {
+   "geçersiz BuildingArea -> NaN": 17,
+   "geçersiz YearBuilt -> NaN": 7,
+   "silinen tekrar kayıt": 0,
+   "eksik değerli sayısal sütunlar": [
+    "Car",
+    "BuildingArea",
+    "YearBuilt"
+   ],
+   "sabit sütun atıldı": [],
+   "fazlalık nedeniyle atılan": [
+    "Bedroom2",
+    "YearBuilt",
+    "log_build_land"
+   ],
+   "seçilen özellik sayısı": 23
+  },
+  "selected_features": [
+   "Postcode",
+   "Rooms",
+   "BuildingArea",
+   "log_BuildingArea",
+   "Type_u",
+   "CouncilArea_freq",
+   "log_Landsize",
+   "Landsize",
+   "Type_h",
+   "Longtitude",
+   "Lattitude",
+   "Distance",
+   "Bathroom",
+   "bath_per_room",
+   "Propertycount",
+   "Suburb_freq",
+   "Car",
+   "Method_S",
+   "SellerG_freq",
+   "house_age",
+   "Regionname_Southern Metropolitan",
+   "Method_VB",
+   "Method_PI"
+  ]
+ },
+ "problems": {
+  "Eksik değer (sütun bazında)": {
+   "Car": 62,
+   "BuildingArea": 6450,
+   "YearBuilt": 5375,
+   "CouncilArea": 1369
+  },
+  "Toplam eksik hücre": 13256,
+  "Tekrarlanan kayıt": 0,
+  "IQR aykırı değer sayısı": {
+   "Rooms": 682,
+   "Distance": 411,
+   "Bedroom2": 655,
+   "Bathroom": 143,
+   "Car": 644,
+   "Landsize": 368,
+   "BuildingArea": 353,
+   "YearBuilt": 6,
+   "Propertycount": 359
+  },
+  "Z-Score (|z|>3) aykırı sayısı": {
+   "Rooms": 86,
+   "Distance": 246,
+   "Bedroom2": 99,
+   "Bathroom": 143,
+   "Car": 138,
+   "Landsize": 24,
+   "BuildingArea": 4,
+   "YearBuilt": 6,
+   "Propertycount": 359
+  },
+  "Geçersiz BuildingArea (<=0)": 17,
+  "Geçersiz YearBuilt (<1800 veya satıştan sonra)": 1,
+  "Landsize = 0": 1939,
+  "Rooms != Bedroom2 (tutarsız)": 676,
+  "Yüksek kardinalite": {
+   "Suburb": 314,
+   "SellerG": 268,
+   "Address": 13378,
+   "CouncilArea": 33
+  },
+  "Çarpıklığı |1|'den büyük sütunlar": {
+   "Price": 2.24,
+   "Distance": 1.68,
+   "Bathroom": 1.38,
+   "Car": 1.37,
+   "Landsize": 95.24,
+   "BuildingArea": 77.69,
+   "YearBuilt": -1.54,
+   "Propertycount": 1.07
+  },
+  "Güçlü korelasyonlu (fazlalık) çiftler (|r|>0.8)": [
+   [
+    "Rooms",
+    "Bedroom2",
+    0.94
+   ]
+  ],
+  "Ölçek farkı (max değer)": {
+   "Price": 9000000.0,
+   "Landsize": 433014.0,
+   "BuildingArea": 44515.0,
+   "Distance": 48.1,
+   "Rooms": 10.0
+  }
+ },
+ "stats": [
+  {
+   "Sütun": "Price",
+   "n": 13580,
+   "Eksik": 0,
+   "Ortalama": 1075684.079455081,
+   "Ağırlıklı ort. (w=Rooms)": 1178962.1669757883,
+   "Kırpılmış ort. (%10)": 982685.673877025,
+   "Medyan": 903000.0,
+   "Mod": 1100000.0,
+   "Varyans": 408718202199.89923,
+   "Std": 639310.724296018,
+   "Ort. mutlak sapma": 462213.6702424079,
+   "Min": 85000.0,
+   "Q1": 650000.0,
+   "Q3": 1330000.0,
+   "Max": 9000000.0,
+   "IQR": 680000.0,
+   "Çarpıklık": 2.2396243125,
+   "Basıklık": 9.8743388859
+  },
+  {
+   "Sütun": "Rooms",
+   "n": 13580,
+   "Eksik": 0,
+   "Ortalama": 2.9379970545,
+   "Ağırlıklı ort. (w=Rooms)": 3.2488846559,
+   "Kırpılmış ort. (%10)": 2.9117268041,
+   "Medyan": 3.0,
+   "Mod": 3.0,
+   "Varyans": 0.9134541218,
+   "Std": 0.9557479384,
+   "Ort. mutlak sapma": 0.698319477,
+   "Min": 1.0,
+   "Q1": 2.0,
+   "Q3": 3.0,
+   "Max": 10.0,
+   "IQR": 1.0,
+   "Çarpıklık": 0.3764780328,
+   "Basıklık": 0.7940679895
+  },
+  {
+   "Sütun": "Distance",
+   "n": 13580,
+   "Eksik": 0,
+   "Ortalama": 10.1377761414,
+   "Ağırlıklı ort. (w=Rooms)": 10.6994059853,
+   "Kırpılmış ort. (%10)": 9.5084131075,
+   "Medyan": 9.2,
+   "Mod": 11.2,
+   "Varyans": 34.4419324574,
+   "Std": 5.8687249431,
+   "Ort. mutlak sapma": 4.2699821816,
+   "Min": 0.0,
+   "Q1": 6.1,
+   "Q3": 13.0,
+   "Max": 48.1,
+   "IQR": 6.9,
+   "Çarpıklık": 1.6769370832,
+   "Basıklık": 5.2600011089
+  },
+  {
+   "Sütun": "Bedroom2",
+   "n": 13580,
+   "Eksik": 0,
+   "Ortalama": 2.9147275405,
+   "Ağırlıklı ort. (w=Rooms)": 3.2113890421,
+   "Kırpılmış ort. (%10)": 2.8891752577,
+   "Medyan": 3.0,
+   "Mod": 3.0,
+   "Varyans": 0.9330034975,
+   "Std": 0.9659210617,
+   "Ort. mutlak sapma": 0.7051618837,
+   "Min": 0.0,
+   "Q1": 2.0,
+   "Q3": 3.0,
+   "Max": 20.0,
+   "IQR": 1.0,
+   "Çarpıklık": 0.7740822106,
+   "Basıklık": 8.074963808
+  },
+  {
+   "Sütun": "Bathroom",
+   "n": 13580,
+   "Eksik": 0,
+   "Ortalama": 1.5342415317,
+   "Ağırlıklı ort. (w=Rooms)": 1.6676525139,
+   "Kırpılmış ort. (%10)": 1.4304123711,
+   "Medyan": 1.0,
+   "Mod": 1.0,
+   "Varyans": 0.478465107,
+   "Std": 0.6917117225,
+   "Ort. mutlak sapma": 0.5987314577,
+   "Min": 0.0,
+   "Q1": 1.0,
+   "Q3": 2.0,
+   "Max": 8.0,
+   "IQR": 1.0,
+   "Çarpıklık": 1.3774059717,
+   "Basıklık": 3.5949731337
+  },
+  {
+   "Sütun": "Car",
+   "n": 13518,
+   "Eksik": 62,
+   "Ortalama": 1.6100754549,
+   "Ağırlıklı ort. (w=Rooms)": 1.7379969804,
+   "Kırpılmış ort. (%10)": 1.5245007396,
+   "Medyan": 2.0,
+   "Mod": 2.0,
+   "Varyans": 0.9266632924,
+   "Std": 0.9626335192,
+   "Ort. mutlak sapma": 0.7416545492,
+   "Min": 0.0,
+   "Q1": 1.0,
+   "Q3": 2.0,
+   "Max": 10.0,
+   "IQR": 1.0,
+   "Çarpıklık": 1.3696759256,
+   "Basıklık": 5.1931827884
+  },
+  {
+   "Sütun": "Landsize",
+   "n": 13580,
+   "Eksik": 0,
+   "Ortalama": 558.4161266568,
+   "Ağırlıklı ort. (w=Rooms)": 591.7490099754,
+   "Kırpılmış ort. (%10)": 417.9440353461,
+   "Medyan": 440.0,
+   "Mod": 0.0,
+   "Varyans": 15925440.99193374,
+   "Std": 3990.669241109,
+   "Ort. mutlak sapma": 396.3300151722,
+   "Min": 0.0,
+   "Q1": 177.0,
+   "Q3": 651.0,
+   "Max": 433014.0,
+   "IQR": 474.0,
+   "Çarpıklık": 95.237400451,
+   "Basıklık": 10180.3468277545
+  },
+  {
+   "Sütun": "BuildingArea",
+   "n": 7130,
+   "Eksik": 6450,
+   "Ortalama": 151.9676498878,
+   "Ağırlıklı ort. (w=Rooms)": 173.8648715295,
+   "Kırpılmış ort. (%10)": 132.6555443198,
+   "Medyan": 126.0,
+   "Mod": 120.0,
+   "Varyans": 292696.7299230546,
+   "Std": 541.0145376264,
+   "Ort. mutlak sapma": 68.401654957,
+   "Min": 0.0,
+   "Q1": 93.0,
+   "Q3": 174.0,
+   "Max": 44515.0,
+   "IQR": 81.0,
+   "Çarpıklık": 77.6915409154,
+   "Basıklık": 6347.8022219054
+  },
+  {
+   "Sütun": "YearBuilt",
+   "n": 8205,
+   "Eksik": 5375,
+   "Ortalama": 1964.6842169409,
+   "Ağırlıklı ort. (w=Rooms)": 1963.8705672286,
+   "Kırpılmış ort. (%10)": 1967.5224676314,
+   "Medyan": 1970.0,
+   "Mod": 1970.0,
+   "Varyans": 1389.3333503284,
+   "Std": 37.273762224,
+   "Ort. mutlak sapma": 29.6415464627,
+   "Min": 1196.0,
+   "Q1": 1940.0,
+   "Q3": 1999.0,
+   "Max": 2018.0,
+   "IQR": 59.0,
+   "Çarpıklık": -1.5412787598,
+   "Basıklık": 21.2260322236
+  },
+  {
+   "Sütun": "Lattitude",
+   "n": 13580,
+   "Eksik": 0,
+   "Ortalama": -37.8092027334,
+   "Ağırlıklı ort. (w=Rooms)": -37.8087915695,
+   "Kırpılmış ort. (%10)": -37.8066895628,
+   "Medyan": -37.802355,
+   "Mod": -37.8361,
+   "Varyans": 0.0062821195,
+   "Std": 0.0792598226,
+   "Ort. mutlak sapma": 0.0616028701,
+   "Min": -38.18255,
+   "Q1": -37.8568225,
+   "Q3": -37.7564,
+   "Max": -37.40853,
+   "IQR": 0.1004225,
+   "Çarpıklık": -0.4266949343,
+   "Basıklık": 1.573252695
+  },
+  {
+   "Sütun": "Longtitude",
+   "n": 13580,
+   "Eksik": 0,
+   "Ortalama": 144.9952161878,
+   "Ağırlıklı ort. (w=Rooms)": 144.9986224505,
+   "Kırpılmış ort. (%10)": 144.9961078433,
+   "Medyan": 145.0001,
+   "Mod": 144.9966,
+   "Varyans": 0.0107984439,
+   "Std": 0.1039155614,
+   "Ort. mutlak sapma": 0.0781169452,
+   "Min": 144.43181,
+   "Q1": 144.9296,
+   "Q3": 145.058305,
+   "Max": 145.52635,
+   "IQR": 0.128705,
+   "Çarpıklık": -0.2109908954,
+   "Basıklık": 1.7586155852
+  },
+  {
+   "Sütun": "Propertycount",
+   "n": 13580,
+   "Eksik": 0,
+   "Ortalama": 7454.4173784978,
+   "Ağırlıklı ort. (w=Rooms)": 7338.2962303875,
+   "Kırpılmış ort. (%10)": 6979.268685567,
+   "Medyan": 6555.0,
+   "Mod": 21650.0,
+   "Varyans": 19171978.332299776,
+   "Std": 4378.5817717955,
+   "Ort. mutlak sapma": 3421.8395396071,
+   "Min": 249.0,
+   "Q1": 4380.0,
+   "Q3": 10331.0,
+   "Max": 21650.0,
+   "IQR": 5951.0,
+   "Çarpıklık": 1.0693393486,
+   "Basıklık": 1.2178200113
+  }
+ ],
+ "normality": [
+  {
+   "Sütun": "Price",
+   "K2": 6894.3458961723,
+   "p-değeri": 0.0,
+   "Normal mi (p>0.05)": false,
+   "Çarpıklık": 2.2396243125
+  },
+  {
+   "Sütun": "Distance",
+   "K2": 4806.8405140059,
+   "p-değeri": 0.0,
+   "Normal mi (p>0.05)": false,
+   "Çarpıklık": 1.6769370832
+  },
+  {
+   "Sütun": "Landsize",
+   "K2": 53168.4570550347,
+   "p-değeri": 0.0,
+   "Normal mi (p>0.05)": false,
+   "Çarpıklık": 95.237400451
+  },
+  {
+   "Sütun": "BuildingArea",
+   "K2": 26176.1993059209,
+   "p-değeri": 0.0,
+   "Normal mi (p>0.05)": false,
+   "Çarpıklık": 77.6915409154
+  },
+  {
+   "Sütun": "YearBuilt",
+   "K2": 3828.531582511,
+   "p-değeri": 0.0,
+   "Normal mi (p>0.05)": false,
+   "Çarpıklık": -1.5412787598
+  },
+  {
+   "Sütun": "log1p(Price)",
+   "K2": 72.791696951,
+   "p-değeri": 1.561290952e-16,
+   "Normal mi (p>0.05)": false,
+   "Çarpıklık": 0.1806616825
+  }
+ ],
+ "chi_square": [
+  {
+   "Değişken 1": "Regionname",
+   "Değişken 2": "CouncilArea",
+   "Ki-kare": 55486.1855919285,
+   "sd": 224,
+   "p-değeri": 0.0,
+   "Cramér's V": 0.8056896774
+  },
+  {
+   "Değişken 1": "Type",
+   "Değişken 2": "PriceBand",
+   "Ki-kare": 4170.8432063007,
+   "sd": 6,
+   "p-değeri": 0.0,
+   "Cramér's V": 0.3918745406
+  },
+  {
+   "Değişken 1": "CouncilArea",
+   "Değişken 2": "PriceBand",
+   "Ki-kare": 3853.7606311123,
+   "sd": 96,
+   "p-değeri": 0.0,
+   "Cramér's V": 0.3243441916
+  },
+  {
+   "Değişken 1": "Type",
+   "Değişken 2": "CouncilArea",
+   "Ki-kare": 1526.8826949606,
+   "sd": 64,
+   "p-değeri": 8.140246612e-277,
+   "Cramér's V": 0.2500415734
+  },
+  {
+   "Değişken 1": "Regionname",
+   "Değişken 2": "PriceBand",
+   "Ki-kare": 2125.5821896704,
+   "sd": 21,
+   "p-değeri": 0.0,
+   "Cramér's V": 0.2284170082
+  },
+  {
+   "Değişken 1": "Type",
+   "Değişken 2": "Regionname",
+   "Ki-kare": 652.9934654832,
+   "sd": 14,
+   "p-değeri": 2.743097079e-130,
+   "Cramér's V": 0.1550563423
+  }
+ ],
+ "baseline": {
+  "Deney": "Deney I (baseline)",
+  "MAE": 187222.166073665,
+  "MSE": 82909306774.91235,
+  "RMSE": 287939.7624068485,
+  "R2": 0.7912728724601048,
+  "Eğitim süresi (sn)": 2.5999456320000007,
+  "Eğitim kaydı": 10864,
+  "Özellik sayısı": 18
+ },
+ "final": {
+  "Deney": "Deney II (ön işleme sonrası)",
+  "MAE": 187473.60837164454,
+  "MSE": 85465934067.86514,
+  "RMSE": 292345.57302593987,
+  "R2": 0.7848364723524921,
+  "Eğitim süresi (sn)": 3.0146752209999974,
+  "Eğitim kaydı": 10864,
+  "Özellik sayısı": 23,
+  "Ön işleme süresi (sn)": 1.0287531360000024
+ },
+ "ablation": [
+  {
+   "Deney": "1. Orijinal veri (baseline)",
+   "MAE": 187222.166073665,
+   "MSE": 82909306774.91235,
+   "RMSE": 287939.7624068485,
+   "R2": 0.7912728725,
+   "Eğitim süresi (sn)": 2.599945632,
+   "Eğitim kaydı": 10864,
+   "Özellik sayısı": 18,
+   "Ön işleme süresi (sn)": null
+  },
+  {
+   "Deney": "2. + Veri temizleme",
+   "MAE": 187963.6948551066,
+   "MSE": 84204423035.27678,
+   "RMSE": 290179.9838639405,
+   "R2": 0.7880123712,
+   "Eğitim süresi (sn)": 2.74904109,
+   "Eğitim kaydı": 10864,
+   "Özellik sayısı": 20,
+   "Ön işleme süresi (sn)": 0.099430547
+  },
+  {
+   "Deney": "3. + Özellik üretme + kodlama",
+   "MAE": 185099.5799866893,
+   "MSE": 84301814090.58324,
+   "RMSE": 290347.7468322825,
+   "R2": 0.7877671858,
+   "Eğitim süresi (sn)": 3.726266174,
+   "Eğitim kaydı": 10864,
+   "Özellik sayısı": 41,
+   "Ön işleme süresi (sn)": 0.111278238
+  },
+  {
+   "Deney": "4. + Normalizasyon (Z-Score)",
+   "MAE": 185025.951477973,
+   "MSE": 84004673581.11172,
+   "RMSE": 289835.5975050541,
+   "R2": 0.7885152476,
+   "Eğitim süresi (sn)": 3.603565522,
+   "Eğitim kaydı": 10864,
+   "Özellik sayısı": 41,
+   "Ön işleme süresi (sn)": 0.09562215
+  },
+  {
+   "Deney": "5. + Özellik seçimi (MI) = Deney II",
+   "MAE": 187473.6083716445,
+   "MSE": 85465934067.86514,
+   "RMSE": 292345.5730259399,
+   "R2": 0.7848364724,
+   "Eğitim süresi (sn)": 2.974983607,
+   "Eğitim kaydı": 10864,
+   "Özellik sayısı": 23,
+   "Ön işleme süresi (sn)": 0.903791024
+  },
+  {
+   "Deney": "6. + Boyut indirgeme (PCA, %95)",
+   "MAE": 234575.9891137488,
+   "MSE": 124926992742.22795,
+   "RMSE": 353450.1276590913,
+   "R2": 0.6854918542,
+   "Eğitim süresi (sn)": 5.543639285,
+   "Eğitim kaydı": 10864,
+   "Özellik sayısı": 15,
+   "Ön işleme süresi (sn)": 1.139450504
+  }
+ ],
+ "extra": [
+  {
+   "Deney": "Satırı sil",
+   "MAE": 219161.0827438996,
+   "MSE": 130217309741.56238,
+   "RMSE": 360856.3561052547,
+   "R2": 0.672173293,
+   "Eğitim süresi (sn)": 2.043637971,
+   "Eğitim kaydı": 5452,
+   "Özellik sayısı": 41,
+   "Ön işleme süresi (sn)": 0.075573718,
+   "Yöntem grubu": "Eksik değer"
+  },
+  {
+   "Deney": "Ortalama",
+   "MAE": 185061.0541559982,
+   "MSE": 83904424035.28397,
+   "RMSE": 289662.6037915215,
+   "R2": 0.7887676294,
+   "Eğitim süresi (sn)": 3.485625326,
+   "Eğitim kaydı": 10864,
+   "Özellik sayısı": 41,
+   "Ön işleme süresi (sn)": 0.082486424,
+   "Yöntem grubu": "Eksik değer"
+  },
+  {
+   "Deney": "Medyan",
+   "MAE": 185025.951477973,
+   "MSE": 84004673581.11172,
+   "RMSE": 289835.5975050541,
+   "R2": 0.7885152476,
+   "Eğitim süresi (sn)": 3.753368871,
+   "Eğitim kaydı": 10864,
+   "Özellik sayısı": 41,
+   "Ön işleme süresi (sn)": 0.08975457,
+   "Yöntem grubu": "Eksik değer"
+  },
+  {
+   "Deney": "Mod",
+   "MAE": 184854.789990954,
+   "MSE": 83747887461.22995,
+   "RMSE": 289392.2726356562,
+   "R2": 0.7891617158,
+   "Eğitim süresi (sn)": 3.808901408,
+   "Eğitim kaydı": 10864,
+   "Özellik sayısı": 41,
+   "Ön işleme süresi (sn)": 0.094991742,
+   "Yöntem grubu": "Eksik değer"
+  },
+  {
+   "Deney": "KNN (tahmin tabanlı)",
+   "MAE": 183144.7000797836,
+   "MSE": 83882808099.21321,
+   "RMSE": 289625.2891223645,
+   "R2": 0.7888220483,
+   "Eğitim süresi (sn)": 4.52732296,
+   "Eğitim kaydı": 10864,
+   "Özellik sayısı": 41,
+   "Ön işleme süresi (sn)": 4.871159768,
+   "Yöntem grubu": "Eksik değer"
+  },
+  {
+   "Deney": "İşlem yok",
+   "MAE": 186180.0768514523,
+   "MSE": 84303818733.5505,
+   "RMSE": 290351.1989531824,
+   "R2": 0.787762139,
+   "Eğitim süresi (sn)": 3.83001157,
+   "Eğitim kaydı": 10864,
+   "Özellik sayısı": 41,
+   "Ön işleme süresi (sn)": 0.104578143,
+   "Yöntem grubu": "Aykırı değer"
+  },
+  {
+   "Deney": "3xIQR kırpma",
+   "MAE": 185025.951477973,
+   "MSE": 84004673581.11172,
+   "RMSE": 289835.5975050541,
+   "R2": 0.7885152476,
+   "Eğitim süresi (sn)": 3.696859568,
+   "Eğitim kaydı": 10864,
+   "Özellik sayısı": 41,
+   "Ön işleme süresi (sn)": 0.083005977,
+   "Yöntem grubu": "Aykırı değer"
+  },
+  {
+   "Deney": "3 std (Z-Score) kırpma",
+   "MAE": 184983.3192892331,
+   "MSE": 83533712283.81688,
+   "RMSE": 289021.9927338003,
+   "R2": 0.7897009094,
+   "Eğitim süresi (sn)": 3.982924516,
+   "Eğitim kaydı": 10864,
+   "Özellik sayısı": 41,
+   "Ön işleme süresi (sn)": 0.118262155,
+   "Yöntem grubu": "Aykırı değer"
+  },
+  {
+   "Deney": "1.5xIQR satır silme (eğitim)",
+   "MAE": 186791.1861008484,
+   "MSE": 91364860939.3877,
+   "RMSE": 302266.208728974,
+   "R2": 0.7699857142,
+   "Eğitim süresi (sn)": 2.914063289,
+   "Eğitim kaydı": 9414,
+   "Özellik sayısı": 41,
+   "Ön işleme süresi (sn)": 0.123541209,
+   "Yöntem grubu": "Aykırı değer"
+  },
+  {
+   "Deney": "Yok",
+   "MAE": 185099.5799866893,
+   "MSE": 84301814090.58324,
+   "RMSE": 290347.7468322825,
+   "R2": 0.7877671858,
+   "Eğitim süresi (sn)": 3.625826557,
+   "Eğitim kaydı": 10864,
+   "Özellik sayısı": 41,
+   "Ön işleme süresi (sn)": 0.078299,
+   "Yöntem grubu": "Normalizasyon"
+  },
+  {
+   "Deney": "Min-Max",
+   "MAE": 185025.951477973,
+   "MSE": 84004673581.11172,
+   "RMSE": 289835.5975050541,
+   "R2": 0.7885152476,
+   "Eğitim süresi (sn)": 3.794371163,
+   "Eğitim kaydı": 10864,
+   "Özellik sayısı": 41,
+   "Ön işleme süresi (sn)": 0.118233716,
+   "Yöntem grubu": "Normalizasyon"
+  },
+  {
+   "Deney": "Z-Score",
+   "MAE": 185025.951477973,
+   "MSE": 84004673581.11172,
+   "RMSE": 289835.5975050541,
+   "R2": 0.7885152476,
+   "Eğitim süresi (sn)": 3.738321894,
+   "Eğitim kaydı": 10864,
+   "Özellik sayısı": 41,
+   "Ön işleme süresi (sn)": 0.08437076,
+   "Yöntem grubu": "Normalizasyon"
+  },
+  {
+   "Deney": "Decimal Scaling",
+   "MAE": 183655.545751548,
+   "MSE": 82925845775.36769,
+   "RMSE": 287968.4805241151,
+   "R2": 0.7912312349,
+   "Eğitim süresi (sn)": 3.647780617,
+   "Eğitim kaydı": 10864,
+   "Özellik sayısı": 41,
+   "Ön işleme süresi (sn)": 0.113299591,
+   "Yöntem grubu": "Normalizasyon"
+  },
+  {
+   "Deney": "Yok",
+   "MAE": 185025.951477973,
+   "MSE": 84004673581.11172,
+   "RMSE": 289835.5975050541,
+   "R2": 0.7885152476,
+   "Eğitim süresi (sn)": 3.678809295,
+   "Eğitim kaydı": 10864,
+   "Özellik sayısı": 41,
+   "Ön işleme süresi (sn)": 0.111768914,
+   "Yöntem grubu": "Ayrıklaştırma"
+  },
+  {
+   "Deney": "Equal-Width (10)",
+   "MAE": 185119.0046504472,
+   "MSE": 84335212461.57675,
+   "RMSE": 290405.2555681056,
+   "R2": 0.7876831042,
+   "Eğitim süresi (sn)": 3.942276402,
+   "Eğitim kaydı": 10864,
+   "Özellik sayısı": 44,
+   "Ön işleme süresi (sn)": 0.110022434,
+   "Yöntem grubu": "Ayrıklaştırma"
+  },
+  {
+   "Deney": "Equal-Frequency (10)",
+   "MAE": 184957.5770655432,
+   "MSE": 83867520022.41142,
+   "RMSE": 289598.8950642102,
+   "R2": 0.7888605365,
+   "Eğitim süresi (sn)": 3.804078883,
+   "Eğitim kaydı": 10864,
+   "Özellik sayısı": 44,
+   "Ön işleme süresi (sn)": 0.107657996,
+   "Yöntem grubu": "Ayrıklaştırma"
+  },
+  {
+   "Deney": "Yok",
+   "MAE": 185025.951477973,
+   "MSE": 84004673581.11172,
+   "RMSE": 289835.5975050541,
+   "R2": 0.7885152476,
+   "Eğitim süresi (sn)": 3.888312776,
+   "Eğitim kaydı": 10864,
+   "Özellik sayısı": 41,
+   "Ön işleme süresi (sn)": 0.08790694,
+   "Yöntem grubu": "Özellik seçimi"
+  },
+  {
+   "Deney": "Yalnızca korelasyon (fazlalık)",
+   "MAE": 185021.3123115622,
+   "MSE": 83476042561.17728,
+   "RMSE": 288922.2084942196,
+   "R2": 0.789846095,
+   "Eğitim süresi (sn)": 3.404931249,
+   "Eğitim kaydı": 10864,
+   "Özellik sayısı": 38,
+   "Ön işleme süresi (sn)": 0.206865599,
+   "Yöntem grubu": "Özellik seçimi"
+  },
+  {
+   "Deney": "MI (bilgi kazancı)",
+   "MAE": 187473.6083716445,
+   "MSE": 85465934067.86514,
+   "RMSE": 292345.5730259399,
+   "R2": 0.7848364724,
+   "Eğitim süresi (sn)": 2.970386609,
+   "Eğitim kaydı": 10864,
+   "Özellik sayısı": 23,
+   "Ön işleme süresi (sn)": 0.993140457,
+   "Yöntem grubu": "Özellik seçimi"
+  },
+  {
+   "Deney": "F-testi",
+   "MAE": 189721.6906208047,
+   "MSE": 88052571495.52751,
+   "RMSE": 296736.5354915494,
+   "R2": 0.7783245207,
+   "Eğitim süresi (sn)": 2.461015679,
+   "Eğitim kaydı": 10864,
+   "Özellik sayısı": 23,
+   "Ön işleme süresi (sn)": 0.831600902,
+   "Yöntem grubu": "Özellik seçimi"
+  },
+  {
+   "Deney": "Forward selection (Ridge)",
+   "MAE": 185526.8193686967,
+   "MSE": 83750796637.29617,
+   "RMSE": 289397.2989460962,
+   "R2": 0.7891543918,
+   "Eğitim süresi (sn)": 2.266977968,
+   "Eğitim kaydı": 10864,
+   "Özellik sayısı": 23,
+   "Ön işleme süresi (sn)": 6.625506342,
+   "Yöntem grubu": "Özellik seçimi"
+  },
+  {
+   "Deney": "Tüm eğitim verisi",
+   "MAE": 185025.951477973,
+   "MSE": 84004673581.11172,
+   "RMSE": 289835.5975050541,
+   "R2": 0.7885152476,
+   "Eğitim süresi (sn)": 3.862567024,
+   "Eğitim kaydı": 10864,
+   "Özellik sayısı": 41,
+   "Ön işleme süresi (sn)": 0.102392214,
+   "Yöntem grubu": "Örnekleme"
+  },
+  {
+   "Deney": "SRSWOR %50",
+   "MAE": 189035.8220463328,
+   "MSE": 89200152402.72662,
+   "RMSE": 298663.9456022883,
+   "R2": 0.7754354449,
+   "Eğitim süresi (sn)": 2.053555376,
+   "Eğitim kaydı": 5432,
+   "Özellik sayısı": 41,
+   "Ön işleme süresi (sn)": 0.114610781,
+   "Yöntem grubu": "Örnekleme"
+  },
+  {
+   "Deney": "SRSWR %50",
+   "MAE": 186511.8365992169,
+   "MSE": 83248804175.90784,
+   "RMSE": 288528.6886531526,
+   "R2": 0.7904181757,
+   "Eğitim süresi (sn)": 1.711796569,
+   "Eğitim kaydı": 5432,
+   "Özellik sayısı": 41,
+   "Ön işleme süresi (sn)": 0.078186393,
+   "Yöntem grubu": "Örnekleme"
+  },
+  {
+   "Deney": "Katmanlı (Regionname) %50",
+   "MAE": 190499.9591003689,
+   "MSE": 91584753068.35806,
+   "RMSE": 302629.7293201018,
+   "R2": 0.769432128,
+   "Eğitim süresi (sn)": 1.825903022,
+   "Eğitim kaydı": 5432,
+   "Özellik sayısı": 41,
+   "Ön işleme süresi (sn)": 0.099198607,
+   "Yöntem grubu": "Örnekleme"
+  },
+  {
+   "Deney": "SRSWOR %25",
+   "MAE": 188987.6701717229,
+   "MSE": 90443842492.06491,
+   "RMSE": 300738.8277094677,
+   "R2": 0.7723044109,
+   "Eğitim süresi (sn)": 0.891420892,
+   "Eğitim kaydı": 2716,
+   "Özellik sayısı": 41,
+   "Ön işleme süresi (sn)": 0.107420885,
+   "Yöntem grubu": "Örnekleme"
+  }
+ ],
+ "quality": [
+  {
+   "Veri seti özelliği": "Kayıt sayısı (eğitim+test)",
+   "Ön işleme öncesi": 13580.0,
+   "Ön işleme sonrası": 13580.0,
+   "Hangi yöntem?": "Tekrarlanan kayıtların (eğitimde) silinmesi"
+  },
+  {
+   "Veri seti özelliği": "Özellik sayısı",
+   "Ön işleme öncesi": 20.0,
+   "Ön işleme sonrası": 23.0,
+   "Hangi yöntem?": "Kodlama (one-hot) + özellik üretme + fazlalık/ilgisiz özellik çıkarma"
+  },
+  {
+   "Veri seti özelliği": "Eksik hücre sayısı",
+   "Ön işleme öncesi": 13256.0,
+   "Ön işleme sonrası": 0.0,
+   "Hangi yöntem?": "Medyan ile doldurma; CouncilArea için 'Unknown'; geçersiz değerler önce NaN yapıldı"
+  },
+  {
+   "Veri seti özelliği": "Tekrarlanan kayıt sayısı",
+   "Ön işleme öncesi": 0.0,
+   "Ön işleme sonrası": 0.0,
+   "Hangi yöntem?": "drop_duplicates (eğitim)"
+  },
+  {
+   "Veri seti özelliği": "Aykırı değer sayısı (ham IQR sınırlarına göre)",
+   "Ön işleme öncesi": 3621.0,
+   "Ön işleme sonrası": 3620.0,
+   "Hangi yöntem?": "3xIQR kırpma (eğitimden öğrenilen sınırlar)"
+  },
+  {
+   "Veri seti özelliği": "Uç aykırı değer sayısı (3xIQR; işlenen 6 sütun)",
+   "Ön işleme öncesi": 445.0,
+   "Ön işleme sonrası": 322.0,
+   "Hangi yöntem?": "3xIQR kırpma: uç değerler sınıra çekildi (sınırlar eğitimden)"
+  },
+  {
+   "Veri seti özelliği": "Geçersiz değer (BuildingArea<=0 / YearBuilt<1800)",
+   "Ön işleme öncesi": 18.0,
+   "Ön işleme sonrası": 0.0,
+   "Hangi yöntem?": "Kural tabanlı: NaN yap, sonra doldur"
+  },
+  {
+   "Veri seti özelliği": "Veri boyutu (MB, bellekte)",
+   "Ön işleme öncesi": 7.67,
+   "Ön işleme sonrası": 2.87,
+   "Hangi yöntem?": "Metin sütunları sayısallaştı, seçilmeyen sütunlar atıldı"
+  }
+ ],
+ "smoothing": [
+  {
+   "Yöntem": "Bin ortalaması",
+   "Ortalama mutlak hata": 0.8695905353319987,
+   "Farklı değer sayısı": 10
+  },
+  {
+   "Yöntem": "Bin medyanı",
+   "Ortalama mutlak hata": 0.8261708394698086,
+   "Farklı değer sayısı": 10
+  },
+  {
+   "Yöntem": "Bin sınırları",
+   "Ortalama mutlak hata": 0.9157805596465389,
+   "Farklı değer sayısı": 11
+  }
+ ],
+ "compression": [
+  {
+   "Yöntem": "Ham (sayısal sütunlar, CSV)",
+   "Boyut (bayt)": 1022134,
+   "Oran": 1.0,
+   "Bilgi kaybı": "yok"
+  },
+  {
+   "Yöntem": "Kayıpsız sıkıştırma (gzip)",
+   "Boyut (bayt)": 232286,
+   "Oran": 0.2272559175,
+   "Bilgi kaybı": "yok"
+  },
+  {
+   "Yöntem": "Kayıplı: float32 + enlem/boylam 3 hane",
+   "Boyut (bayt)": 996674,
+   "Oran": 0.9750913285,
+   "Bilgi kaybı": "enlem/boylamda en çok 0.0005 derece (~100 m)"
+  },
+  {
+   "Yöntem": "Kayıplı + gzip",
+   "Boyut (bayt)": 202510,
+   "Oran": 0.1981247077,
+   "Bilgi kaybı": "aynı"
+  }
+ ],
+ "distance_agreement": [
+  {
+   "Ölçüt": "Öklid",
+   "Öklid": 1.0,
+   "Manhattan": 0.9347921601,
+   "Minkowski (p=3)": 0.9855692121,
+   "Supremum": 0.9140815768,
+   "Kosinüs": 0.6233492772,
+   "Gower (karma)": 0.5790854104,
+   "Basit eşleştirme (kategorik)": 0.0837032637,
+   "Jaccard (ikili)": 0.0036653532
+  },
+  {
+   "Ölçüt": "Manhattan",
+   "Öklid": 0.9347921601,
+   "Manhattan": 1.0,
+   "Minkowski (p=3)": 0.8688159984,
+   "Supremum": 0.7477928909,
+   "Kosinüs": 0.6700078782,
+   "Gower (karma)": 0.6351821243,
+   "Basit eşleştirme (kategorik)": 0.1248979033,
+   "Jaccard (ikili)": 0.0760209226
+  },
+  {
+   "Ölçüt": "Minkowski (p=3)",
+   "Öklid": 0.9855692121,
+   "Manhattan": 0.8688159984,
+   "Minkowski (p=3)": 1.0,
+   "Supremum": 0.9641971498,
+   "Kosinüs": 0.576421875,
+   "Gower (karma)": 0.5307140418,
+   "Basit eşleştirme (kategorik)": 0.0644314888,
+   "Jaccard (ikili)": -0.0270251108
+  },
+  {
+   "Ölçüt": "Supremum",
+   "Öklid": 0.9140815768,
+   "Manhattan": 0.7477928909,
+   "Minkowski (p=3)": 0.9641971498,
+   "Supremum": 1.0,
+   "Kosinüs": 0.4889228436,
+   "Gower (karma)": 0.4403293701,
+   "Basit eşleştirme (kategorik)": 0.0367310217,
+   "Jaccard (ikili)": -0.0660839307
+  },
+  {
+   "Ölçüt": "Kosinüs",
+   "Öklid": 0.6233492772,
+   "Manhattan": 0.6700078782,
+   "Minkowski (p=3)": 0.576421875,
+   "Supremum": 0.4889228436,
+   "Kosinüs": 1.0,
+   "Gower (karma)": 0.5631104942,
+   "Basit eşleştirme (kategorik)": 0.2004743867,
+   "Jaccard (ikili)": 0.1784984138
+  },
+  {
+   "Ölçüt": "Gower (karma)",
+   "Öklid": 0.5790854104,
+   "Manhattan": 0.6351821243,
+   "Minkowski (p=3)": 0.5307140418,
+   "Supremum": 0.4403293701,
+   "Kosinüs": 0.5631104942,
+   "Gower (karma)": 1.0,
+   "Basit eşleştirme (kategorik)": 0.7759443018,
+   "Jaccard (ikili)": 0.2693089395
+  },
+  {
+   "Ölçüt": "Basit eşleştirme (kategorik)",
+   "Öklid": 0.0837032637,
+   "Manhattan": 0.1248979033,
+   "Minkowski (p=3)": 0.0644314888,
+   "Supremum": 0.0367310217,
+   "Kosinüs": 0.2004743867,
+   "Gower (karma)": 0.7759443018,
+   "Basit eşleştirme (kategorik)": 1.0,
+   "Jaccard (ikili)": 0.2739083691
+  },
+  {
+   "Ölçüt": "Jaccard (ikili)",
+   "Öklid": 0.0036653532,
+   "Manhattan": 0.0760209226,
+   "Minkowski (p=3)": -0.0270251108,
+   "Supremum": -0.0660839307,
+   "Kosinüs": 0.1784984138,
+   "Gower (karma)": 0.2693089395,
+   "Basit eşleştirme (kategorik)": 0.2739083691,
+   "Jaccard (ikili)": 1.0
+  }
+ ],
+ "figures": {
+  "01_histogramlar_ham": "outputs/figures/01_histogramlar_ham.png",
+  "02_boxplotlar_ham": "outputs/figures/02_boxplotlar_ham.png",
+  "03_quantile_qq": "outputs/figures/03_quantile_qq.png",
+  "04_scatter": "outputs/figures/04_scatter.png",
+  "05_scatter_matrix": "outputs/figures/05_scatter_matrix.png",
+  "06_bar_chart": "outputs/figures/06_bar_chart.png",
+  "07_heatmap_korelasyon_eksik": "outputs/figures/07_heatmap_korelasyon_eksik.png",
+  "08_pixel_oriented": "outputs/figures/08_pixel_oriented.png",
+  "09_parallel_coordinates": "outputs/figures/09_parallel_coordinates.png",
+  "10_geo_projeksiyon": "outputs/figures/10_geo_projeksiyon.png",
+  "11_hiyerarsik_ozet": "outputs/figures/11_hiyerarsik_ozet.png",
+  "12_uzaklik_matrisleri": "outputs/figures/12_uzaklik_matrisleri.png",
+  "13_uzaklik_uyum": "outputs/figures/13_uzaklik_uyum.png",
+  "20_histogram_once_sonra": "outputs/figures/20_histogram_once_sonra.png",
+  "21_boxplot_once_sonra": "outputs/figures/21_boxplot_once_sonra.png",
+  "22_eksik_aykiri_once_sonra": "outputs/figures/22_eksik_aykiri_once_sonra.png",
+  "23_korelasyon_once_sonra": "outputs/figures/23_korelasyon_once_sonra.png",
+  "24_normalizasyon_once_sonra": "outputs/figures/24_normalizasyon_once_sonra.png",
+  "25_ozellik_secimi_pca": "outputs/figures/25_ozellik_secimi_pca.png",
+  "26_pca_once_sonra": "outputs/figures/26_pca_once_sonra.png",
+  "27_gercek_vs_tahmin_hata": "outputs/figures/27_gercek_vs_tahmin_hata.png",
+  "28_metrik_karsilastirma": "outputs/figures/28_metrik_karsilastirma.png",
+  "29_ablation": "outputs/figures/29_ablation.png",
+  "30_yontem_karsilastirmalari": "outputs/figures/30_yontem_karsilastirmalari.png",
+  "31_ozellik_onemleri": "outputs/figures/31_ozellik_onemleri.png",
+  "32_egitim_suresi": "outputs/figures/32_egitim_suresi.png"
+ }
+}
